@@ -11,6 +11,6 @@
     <path d="M276 396 C300 384 334 383 372 396"/>
   </g>
   <!-- anvil resting on the book -->
-  <path d="M104 214 C170 198 300 188 392 184 L392 240 C346 250 332 262 329 285 C326 305 323 322 317 338 L317 356 L195 356 L195 338 C189 322 186 305 183 285 C178 260 160 246 128 237 C112 233 102 226 104 214 Z" fill="#FFF8F2" stroke="#8C2B23" stroke-width="10" stroke-linejoin="round"/>
-  <rect x="348" y="197" width="20" height="20" rx="4" fill="#8C2B23" transform="rotate(-4 358 207)"/>
+  <path d="M116 208 C190 194 310 188 396 184 L396 236 C362 245 336 254 322 268 C324 284 328 300 344 316 L344 330 L168 330 L168 316 C184 300 188 284 190 268 C184 248 148 239 130 230 C120 225 112 218 116 208 Z" fill="#FFF8F2" stroke="#8C2B23" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="356" y="198" width="18" height="18" rx="4" fill="#8C2B23" transform="rotate(-3 365 207)"/>
 </svg>

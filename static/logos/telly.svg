@@ -2,9 +2,9 @@
   <title id="title">Telly — a television above the anvil</title>
   <rect width="512" height="512" rx="112" fill="#8C2B23"/>
   <!-- anvil -->
-  <g transform="translate(0 72)">
-    <path d="M104 214 C170 198 300 188 392 184 L392 240 C346 250 332 262 329 285 C326 305 323 322 317 338 L317 356 L195 356 L195 338 C189 322 186 305 183 285 C178 260 160 246 128 237 C112 233 102 226 104 214 Z" fill="#FFF8F2" stroke="#8C2B23" stroke-width="10" stroke-linejoin="round"/>
-    <rect x="348" y="197" width="20" height="20" rx="4" fill="#8C2B23" transform="rotate(-4 358 207)"/>
+  <g>
+    <path d="M116 292 C190 278 310 272 396 268 L396 320 C362 329 336 338 322 352 C324 368 328 384 344 400 L344 414 L168 414 L168 400 C184 384 188 368 190 352 C184 332 148 323 130 314 C120 309 112 302 116 292 Z" fill="#FFF8F2" stroke="#8C2B23" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="356" y="276" width="18" height="18" rx="4" fill="#8C2B23" transform="rotate(-3 365 285)"/>
   </g>
   <!-- floating television -->
   <path d="M256 98 L192 48 M256 98 L320 48" stroke="#FFF8F2" stroke-width="13" stroke-linecap="round" fill="none"/>

@@ -74,6 +74,17 @@
 			consistency lives, is licensed more carefully. That balance is deliberate: open where it helps
 			builders, protective where it protects creators.
 		</p>
+		<h2>Creators publish, creators get paid</h2>
+		<p>
+			The end of the journey is the audience. Telly starts as a free place to watch; over time it
+			becomes a storefront where works made in StorySmith — shorts, anime, shows, films — are
+			published by the individuals who made them. Creators keep their rights and grant the
+			platform a licence to host, stream and sell. Viewers subscribe; creators earn a share of
+			every subscription their work brings in, without fighting today's publishing gatekeepers
+			alone. You pay for the tools that make the work; we host and stream it, and take our cut
+			from subscriptions. An app store, but for stories. The exact model — splits, store rules,
+			licensing terms — will be worked out in the open as Telly grows into it.
+		</p>
 		<h2>Calm studio</h2>
 		<p>
 			No purple gradients, no hype chrome. Warm paper, deep red, serif on the page and quiet sans

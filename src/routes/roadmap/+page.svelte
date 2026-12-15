@@ -24,7 +24,8 @@
 			items: [
 				'Story vertical: the full writer’s studio at production quality, on web and Apple platforms.',
 				'Book Import and Image Import: novels and panel art in, canon and boards out.',
-				'Magpie and Telly ingestion: StorySmith works shelved in your library and published to television.'
+				'Magpie and Telly ingestion: StorySmith works shelved in your library and published to television.',
+				'Creator publishing on Telly: free viewing first, then paid content — individuals publish from StorySmith and share subscription revenue (model and licensing to be worked out).'
 			]
 		}
 	] as const;

@@ -45,6 +45,21 @@
 			proposed for you to confirm; scenes are boarded as cards you can move, split and reorder like
 			index cards on a table. Generation serves the story — never the other way round.
 		</p>
+		<h2>Actions, not screens</h2>
+		<p>
+			Underneath, everything is built from small named actions — take inputs, do one piece of work,
+			return a result. Extract the cast. Verify a scene. Render the book. Actions compose into
+			bigger jobs, and every run is recorded: who asked (you, a button, or your agent), what it
+			cost, and what it proposed. Interfaces — the apps you touch, the chat you talk to, the
+			agents that act for you — are thin wrappers over the same actions. Anything a button can do,
+			your agent can do, behind the same approvals.
+		</p>
+		<p>
+			The stacking is deliberate: data at the bottom, then the interfaces to it, then actions, then
+			the wrappers people meet, then the apps. Each layer only leans on the one below, so the same
+			work can surface in a browser, a desktop app, a chat window or an agent session without being
+			rebuilt — and a fix in an action improves every surface at once.
+		</p>
 		<h2>One work, every exit</h2>
 		<p>
 			A story finished in StorySmith can become a finished film for your editor, a verified promo

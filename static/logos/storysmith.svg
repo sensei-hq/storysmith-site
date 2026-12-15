@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">StorySmith — anvil on a book</title>
+  <rect width="512" height="512" rx="112" fill="#8C2B23"/>
+  <!-- open book -->
+  <path d="M96 344 C152 318 208 320 256 348 C304 320 360 318 416 344 L416 436 C360 410 304 412 256 440 C208 412 152 410 96 436 Z" fill="#FFF8F2"/>
+  <path d="M256 348 L256 440" stroke="#8C2B23" stroke-width="10" opacity="0.45"/>
+  <g stroke="#8C2B23" stroke-width="10" stroke-linecap="round" opacity="0.45" fill="none">
+    <path d="M140 368 C178 355 212 356 236 368"/>
+    <path d="M140 396 C178 383 212 384 236 396"/>
+    <path d="M276 368 C300 356 334 355 372 368"/>
+    <path d="M276 396 C300 384 334 383 372 396"/>
+  </g>
+  <!-- anvil resting on the book -->
+  <path d="M104 214 C170 198 300 188 392 184 L392 240 C346 250 332 262 329 285 C326 305 323 322 317 338 L317 356 L195 356 L195 338 C189 322 186 305 183 285 C178 260 160 246 128 237 C112 233 102 226 104 214 Z" fill="#FFF8F2" stroke="#8C2B23" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="348" y="197" width="20" height="20" rx="4" fill="#8C2B23" transform="rotate(-4 358 207)"/>
+</svg>

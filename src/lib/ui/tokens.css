@@ -1,0 +1,112 @@
+/*
+ * StorySmith site — bridge layer over the Rokkit theme system.
+ *
+ * Rokkit (rokkit.config.js + @rokkit/themes, imported before this file in
+ * site.css) owns the color system: --paper / --paper-soft / --paper-mute /
+ * --paper-edge / --ink / --ink-mute / --ink-soft / --ink-faint / --primary /
+ * --accent / status tokens, with dual-palette dark-mode flip. The suite
+ * accent (--storysmith) comes from rokkit.config.js `overrides:`.
+ *
+ * This file only adds: (1) legacy aliases so pages using --sumi / --shu
+ * keep working, and (2) typography + small utility classes. No color
+ * values or dark block live here — rokkit is the single source of truth.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@400&display=swap');
+
+:root {
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  /* ── Type scale — 8 stops (matches the text-* utilities in uno.config.js).
+     Display/hero type may exceed --text-4xl as a sanctioned bespoke
+     exception (marketing decks/watermarks). */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-4xl: 56px;
+
+  /* ── Legacy aliases → Rokkit named tokens ─────────────────── */
+  --paper-2: var(--paper-soft);
+  --paper-3: var(--paper-mute);
+  --sumi:    var(--ink);
+  --sumi-2:  var(--ink-mute);
+  --sumi-3:  var(--ink-soft);
+  --sumi-4:  var(--ink-faint);
+  --shu:       var(--accent);
+  --shu-soft:  color-mix(in oklch, var(--accent) 10%, transparent);
+  --jade:      var(--success);
+  --jade-soft: color-mix(in oklch, var(--success) 14%, transparent);
+  --amber:      var(--warning);
+  --amber-soft: color-mix(in oklch, var(--warning) 15%, transparent);
+  --kanji-watermark: color-mix(in oklch, var(--primary) 6%, transparent);
+
+  /* ── Borders ────────────────────────────────────────────── */
+  --hairline: 1px solid var(--paper-edge);
+  --ink-line: 1px solid color-mix(in oklch, var(--ink) 12%, transparent);
+
+  /* ── Radii ──────────────────────────────────────────────── */
+  --radius:    6px;
+  --radius-lg: 10px;
+}
+
+/* ── Typography classes ───────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01";
+  font-variation-settings: "opsz" 22;
+  letter-spacing: -0.02em;
+}
+
+.kanji {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", serif;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ── Utility classes ──────────────────────────────────────── */
+.ink-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--shu);
+}
+
+.hairline {
+  background: var(--paper-edge);
+  height: 1px;
+  border: none;
+}
+
+/* ── Selection ────────────────────────────────────────────── */
+::selection { background: var(--shu-soft); }
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+*:hover::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--ink) 20%, transparent); }
+
+/* ── Smooth scroll ────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* Outline (default-variant) button edge lift in dark mode — same rule as
+   the shared Sensei skin (data-mode + data-style are both on <body>). */
+[data-mode='dark'][data-style='zen-sumi'] [data-button][data-style='outline'][data-variant='default'],
+[data-mode='dark'][data-style='zen-sumi'] [data-button][data-style='outline']:not([data-variant]) {
+  border-color: color-mix(in oklch, var(--ink-faint) 40%, var(--paper-mute));
+}
+
+/* ── Details/summary reset ────────────────────────────────── */
+details summary { list-style: none; }
+details summary::-webkit-details-marker { display: none; }

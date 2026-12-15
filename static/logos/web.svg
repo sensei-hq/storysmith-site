@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">StorySmith Web — a browser window above the anvil</title>
+  <rect width="512" height="512" rx="112" fill="#8C2B23"/>
+  <!-- anvil -->
+  <g transform="translate(0 72)">
+    <path d="M104 214 C170 198 300 188 392 184 L392 240 C346 250 332 262 329 285 C326 305 323 322 317 338 L317 356 L195 356 L195 338 C189 322 186 305 183 285 C178 260 160 246 128 237 C112 233 102 226 104 214 Z" fill="#FFF8F2" stroke="#8C2B23" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="348" y="197" width="20" height="20" rx="4" fill="#8C2B23" transform="rotate(-4 358 207)"/>
+  </g>
+  <!-- floating browser window -->
+  <rect x="166" y="82" width="180" height="140" rx="16" fill="#FFF8F2"/>
+  <path d="M166 98 a16 16 0 0 1 16 -16 h148 a16 16 0 0 1 16 16 v26 h-180 Z" fill="#8C2B23"/>
+  <circle cx="188" cy="103" r="7" fill="#FFF8F2"/>
+  <circle cx="212" cy="103" r="7" fill="#FFF8F2"/>
+  <circle cx="236" cy="103" r="7" fill="#FFF8F2"/>
+  <rect x="186" y="140" width="140" height="11" rx="5.5" fill="#8C2B23" opacity="0.5"/>
+  <rect x="186" y="168" width="104" height="11" rx="5.5" fill="#8C2B23" opacity="0.5"/>
+  <rect x="186" y="196" width="76" height="11" rx="5.5" fill="#8C2B23" opacity="0.5"/>
+</svg>

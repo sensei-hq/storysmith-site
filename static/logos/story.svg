@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Story — a written page above the anvil</title>
+  <rect width="512" height="512" rx="112" fill="#8C2B23"/>
+  <!-- anvil -->
+  <g transform="translate(0 72)">
+    <path d="M104 214 C170 198 300 188 392 184 L392 240 C346 250 332 262 329 285 C326 305 323 322 317 338 L317 356 L195 356 L195 338 C189 322 186 305 183 285 C178 260 160 246 128 237 C112 233 102 226 104 214 Z" fill="#FFF8F2" stroke="#8C2B23" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="348" y="197" width="20" height="20" rx="4" fill="#8C2B23" transform="rotate(-4 358 207)"/>
+  </g>
+  <!-- floating written page -->
+  <rect x="186" y="64" width="140" height="160" rx="14" fill="#FFF8F2"/>
+  <path d="M296 64 L326 94 L296 94 Z" fill="#8C2B23"/>
+  <rect x="206" y="104" width="100" height="12" rx="6" fill="#8C2B23" opacity="0.55"/>
+  <rect x="206" y="132" width="100" height="12" rx="6" fill="#8C2B23" opacity="0.55"/>
+  <rect x="206" y="160" width="64" height="12" rx="6" fill="#8C2B23" opacity="0.55"/>
+</svg>

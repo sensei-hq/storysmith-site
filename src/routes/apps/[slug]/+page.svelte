@@ -2,11 +2,13 @@
 	import { Button } from '@rokkit/ui';
 	import { base } from '$app/paths';
 	import { STATUS_LABEL } from '$lib/apps.js';
+	import { downloadFor } from '$lib/downloads.js';
 	import { SITE, SITE_NAME } from '$lib/site.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const app = $derived(data.app);
+	const download = $derived(downloadFor(data.releaseIndex ?? null, app.id));
 </script>
 
 <svelte:head>
@@ -56,6 +58,38 @@
 			<p>{para}</p>
 		{/each}
 	</div>
+
+	<section class="mt-12 border-t border-paper-edge pt-8" aria-label="Downloads">
+		<h2 class="display text-ink text-xl" style="font-weight:400">Downloads</h2>
+		{#if download}
+			<p class="text-ink-mute text-sm mt-2">
+				{app.name} {download.version} ({download.channel}) from the StorySmith release pipeline.
+			</p>
+			<div class="flex flex-wrap gap-3 mt-4">
+				{#each download.artifacts as artifact (artifact.name)}
+					<Button href={artifact.url} variant="primary" label={`Download ${artifact.name}`} />
+				{/each}
+			</div>
+			<ul class="mono text-ink-soft text-xs mt-4 space-y-1">
+				{#each download.artifacts as artifact (artifact.name)}
+					<li>
+						{artifact.name} · {(artifact.size / 1_000_000).toFixed(1)} MB · sha256
+						{artifact.sha256.slice(0, 12)}…
+					</li>
+				{/each}
+			</ul>
+		{:else if app.url}
+			<p class="text-ink-mute text-sm mt-2">
+				No downloadable bundle yet — the entry above is the way in today. Release bundles will
+				appear here from the common pipeline.
+			</p>
+		{:else}
+			<p class="text-ink-mute text-sm mt-2">
+				No release published yet. Bundles will appear here from the common release pipeline as
+				each app ships.
+			</p>
+		{/if}
+	</section>
 
 	<nav class="flex items-center justify-between gap-6 mt-16 pt-8 border-t border-paper-edge" aria-label="More apps">
 		{#if data.prev}

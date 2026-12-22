@@ -33,13 +33,15 @@ export const APPS: SuiteApp[] = [
 		category: 'Writer · Storyboard',
 		tagline: 'Write it. Board it. Keep every character themselves.',
 		blurb:
-			'The writing surface: script first, canon declared once, scenes boarded as cards — then every generated scene is checked against that canon before it enters the cut.',
+			'Import an existing story or script and Story structures it for you — characters, scenes and canon, with gaps and inconsistencies flagged for you to resolve. Write guided or freeform, then publish an EPUB and a teaser site.',
 		logo: 'story.svg',
-		status: 'coming-soon',
+		status: 'beta',
+		url: 'https://beta.sensei-hq.com',
+		urlLabel: 'Try Story in the beta',
 		detail: [
-			'Story is the heart of the suite. You write the script in plain Markdown; characters, sets and rules are extracted into canon for you to confirm, and each scene becomes a board card with its blocking, dialogue and timing.',
-			'Because canon is a contract, generated takes come back with plain-language findings — same face, same height, same coat, scene after scene — and nothing enters the cut unchecked. The same work can be restyled into new looks without losing who anyone is.',
-			'Story ships after the Promo wedge proves the trust loop end to end.'
+			'Story is where the suite starts. Bring a manuscript, script or book you have the rights to — PDF, EPUB or plain text — and Story breaks it into characters, scenes and settings, then assesses the gaps: who is missing, where the timeline wobbles, what is never described. You resolve those findings; Story never rewrites you silently.',
+			'From there you write in the editor: guided prompts when you want company, freeform when you do not. Canon stays a contract — declared once, then checked scene after scene, so the same face, height and coat survive every chapter. Nothing on this page pretends the browser beta generates media; the writing, structuring and review loop is the real thing.',
+			'Finished work publishes two ways: a store-ready EPUB built by the Booksmith engine and gated against EPUBCheck, and a teaser reading site — table of contents and search included — that you host anywhere static. A short story shipped this way is the trailer that earns the novel its readers.'
 		]
 	},
 	{
@@ -52,9 +54,9 @@ export const APPS: SuiteApp[] = [
 		logo: 'promo.svg',
 		status: 'coming-soon',
 		detail: [
-			'Promo is the wedge product: the fastest path to a finished, trustworthy video. Declare your brand canon — logo use, product, colours, typography, approved claims and hard neighbour-words to never say — and every scene is checked against it.',
+			'Promo is the brand-video product: the fastest path to a finished, trustworthy video. Declare your brand canon — logo use, product, colours, typography, approved claims and hard neighbour-words to never say — and every scene is checked against it.',
 			'A stretched logo, an off-palette backdrop or an unapproved claim comes back as a finding with the fix attached, in plain language. Variants and languages are cut from the same accepted scenes, so the message never drifts.',
-			'Promo is first to ship in the suite.'
+			'Promo follows the story vertical into the suite.'
 		]
 	},
 	{
@@ -124,8 +126,6 @@ export const APPS: SuiteApp[] = [
 			'The little engine behind publishing: turns any folder of Markdown into an EPUB and a reading site, with review packets, live preview and EPUB import. Free and open source.',
 		logo: 'booksmith.svg',
 		status: 'live',
-		url: 'https://www.npmjs.com/package/booksmith',
-		urlLabel: 'Get Booksmith on npm',
 		detail: [
 			'Booksmith is live and published on npm under the MIT licence. Point it at a folder of Markdown and it builds an EPUB and a reading website; serve previews it live as you write; import turns an EPUB back into clean Markdown.',
 			'Inside StorySmith, the same engine renders the Publish exit — the book your story becomes. Outside StorySmith it happily builds documentation, novels and reports for anyone.'

@@ -15,15 +15,15 @@
 			note: 'Same cover, full forge artwork etched in. The hearth base carries the weight; light detail paths read as uninked gaps.'
 		},
 		{
-			file: 'slanted-book-fire.svg',
+			file: 'centered-book-fire.svg',
 			chosen: true,
-			title: 'B1 · Slanted book, flame badge',
-			note: 'Open book rotated 30° counter-clockwise; flame set in a cream disc at bottom-right, overlapping the book’s lower corner.'
+			title: 'C1 · Centered book, flame badge',
+			note: 'Open book centered and enlarged, unrotated; flame disc covers the bottom-right corner of the tile.'
 		},
 		{
-			file: 'slanted-book-forge.svg',
-			title: 'B2 · Slanted book, forge badge',
-			note: 'Same slant and badge placement, with the full forge artwork inside the disc instead of the bare flame.'
+			file: 'centered-book-forge.svg',
+			title: 'C2 · Centered book, forge badge',
+			note: 'Same centered book and corner placement, with the full forge artwork inside the disc instead of the bare flame.'
 		}
 	] as const;
 
@@ -47,7 +47,7 @@
 			The current system rests one anvil under every app mark. These studies test swapping that
 			shared element for forge/fire imagery — the same deep-red tile and cream palette throughout.
 			Two compositions: the mark <strong>etched into a closed book’s cover</strong>, and the book
-			<strong>slanted 30° counter-clockwise</strong> with the forge/fire badge at bottom-right.
+			<strong>centered and enlarged</strong> with the forge/fire badge covering the bottom-right corner.
 			Every variant is generated from the source flame and forge path data; nothing is redrawn by
 			hand, so whichever direction wins can be regenerated cleanly for the whole suite.
 		</p>
@@ -108,10 +108,9 @@
 
 	<h2 class="display text-ink mt-14 mb-2 text-2xl" style="font-weight:400">Suite rollout — badged fire</h2>
 	<p class="text-ink-mute text-base" style="line-height:1.65;max-width:680px">
-		The chosen direction applied across the suite: each app’s object slanted 30° counter-clockwise
-		with the flame badge at bottom-right, anvil removed. Candidates only — the live marks are
-		untouched until this direction is approved. (Magpie’s feather loses its diagonal under the
-		uniform −30° rule and may need a per-app exception.)
+		The chosen direction applied across the suite: each app’s object centered and enlarged,
+		unrotated, with the flame badge covering the bottom-right corner; anvil removed. Candidates
+		only — the live marks are untouched until this direction is approved.
 	</p>
 	<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-8">
 		<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-5 text-center">

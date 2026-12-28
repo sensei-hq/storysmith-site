@@ -7,8 +7,9 @@ existing StorySmith tile (brick #8C2B23, cream #FFF8F2):
 
   etched-book-flame.svg  closed book, flame etched into the cover
   etched-book-forge.svg  closed book, full forge etched into the cover
-  slanted-book-fire.svg  open book rotated -30deg, flame badge bottom-right
-  slanted-book-forge.svg open book rotated -30deg, forge badge bottom-right
+  centered-book-fire.svg  open book centered larger (unrotated),
+                          flame badge covering bottom-right corner
+  centered-book-forge.svg same, forge badge instead of flame
 
 Etching = dark-brick incised fill with a cream highlight copy offset
 2-3px below, faking an engraved groove. Light detail paths in the
@@ -91,7 +92,7 @@ def closed_book():
     )
 
 
-def open_book_rotated():
+def open_book_centered():
     book = (
         f'<path d="M96 344 C152 318 208 320 256 348 C304 320 360 318 416 344 L416 436 '
         f'C360 410 304 412 256 440 C208 412 152 410 96 436 Z" fill="{CREAM}"/>'
@@ -103,7 +104,7 @@ def open_book_rotated():
         '<path d="M276 396 C300 384 334 383 372 396"/></g>'
     )
     return (
-        '<g transform="translate(252 244) rotate(-30) scale(0.8) translate(-256 -392)">'
+        '<g transform="translate(256 264) scale(1.22) translate(-256 -379)">'
         f"{book}</g>"
     )
 
@@ -119,9 +120,9 @@ def etched(paths, bounds, cx, cy, target_h, title_lines=False):
 
 
 def badge(paths, bounds, title):
-    cx, cy, r = 376, 380, 82
-    tr = place(bounds, cx, cy, target_w=118 if bounds is FORGE_B else None,
-               target_h=None if bounds is FORGE_B else 112)
+    cx, cy, r = 404, 404, 88
+    tr = place(bounds, cx, cy, target_w=132 if bounds is FORGE_B else None,
+               target_h=None if bounds is FORGE_B else 124)
     return (
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{CREAM}" stroke="{BRICK}" stroke-width="9"/>'
         f'<g transform="{tr}">{emit(paths, BRICK, CREAM)}</g>'
@@ -142,21 +143,22 @@ SUITE_APPS = [
 
 
 def suite_variant(app, fire_paths):
-    """Existing app mark minus anvil/tile, object slanted -30deg,
-    flame badge bottom-right — the chosen badged-fire direction
-    applied across the suite. Live logos are untouched; candidates
-    land in explore/suite/ for review."""
+    """Existing app mark minus anvil/tile, object centered larger
+    (unrotated), flame badge covering bottom-right corner — the
+    chosen badged-fire direction applied across the suite. Live
+    logos are untouched; candidates land in explore/suite/."""
     src = (ROOT / "storysmith-site" / "static" / "logos" / f"{app}.svg").read_text()
     body = re.search(r"<rect width=\"512\".*?/>\s*(.*)</svg>", src, re.S).group(1)
     body = re.sub(r"<title.*?</title>", "", body, flags=re.S)
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     body = re.sub(r'<path d="M116 [^"]*"[^>]*/>', "", body)          # anvil
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     body = re.sub(r'<rect x="356"[^>]*/>', "", body)                  # hardy hole
     body = body.strip()
     badge_svg = badge(fire_paths, FIRE_B, "flame")
     return (
         tile(f"{app} study — object slanted, flame badge")
-        + f'<g transform="rotate(-30 256 235)">{body}</g>'
+        + f'<g transform="translate(256 258) scale(1.15) translate(-256 -230)">{body}</g>'
         + badge_svg
         + "</svg>"
     )
@@ -180,15 +182,15 @@ def main():
             + etched(forge, FORGE_B, 262, 274, 116)
             + "</svg>"
         ),
-        "slanted-book-fire.svg": (
-            tile("StorySmith study — slanted book, flame badge")
-            + open_book_rotated()
+        "centered-book-fire.svg": (
+            tile("StorySmith study — centered book, flame badge")
+            + open_book_centered()
             + badge(fire, FIRE_B, "flame")
             + "</svg>"
         ),
-        "slanted-book-forge.svg": (
-            tile("StorySmith study — slanted book, forge badge")
-            + open_book_rotated()
+        "centered-book-forge.svg": (
+            tile("StorySmith study — centered book, forge badge")
+            + open_book_centered()
             + badge(forge, FORGE_B, "forge")
             + "</svg>"
         ),
@@ -198,7 +200,7 @@ def main():
         print("wrote", OUT / name)
     suite_dir = OUT / "suite"
     suite_dir.mkdir(parents=True, exist_ok=True)
-    (suite_dir / "storysmith.svg").write_text(variants["slanted-book-fire.svg"])
+    (suite_dir / "storysmith.svg").write_text(variants["centered-book-fire.svg"])
     print("wrote", suite_dir / "storysmith.svg")
     for app in SUITE_APPS:
         (suite_dir / f"{app}.svg").write_text(suite_variant(app, fire))

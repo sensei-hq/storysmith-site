@@ -61,7 +61,7 @@
 	<p class="text-ink-mute text-base mt-10" style="line-height:1.65;max-width:680px">
 		Thinking about retiring the anvil for forge/fire imagery? Four generated studies live on the
 		<a href="{base}/brand/icons" class="text-ink underline">icon studies page</a> — etched-on-cover
-		and slanted-with-badge, judged at favicon sizes.
+		and centered-with-corner-badge, judged at favicon sizes.
 	</p>
 
 	<h2 class="display text-ink mt-14 mb-2 text-2xl" style="font-weight:400">The app marks</h2>

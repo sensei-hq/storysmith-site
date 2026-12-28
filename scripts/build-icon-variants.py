@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Generate forge/fire icon studies from the user's source SVGs.
+
+Reads ../../fire.svg and ../../forge.svg (workspace root), extracts
+their path geometry, and re-emits it in four compositions on the
+existing StorySmith tile (brick #8C2B23, cream #FFF8F2):
+
+  etched-book-flame.svg  closed book, flame etched into the cover
+  etched-book-forge.svg  closed book, full forge etched into the cover
+  slanted-book-fire.svg  open book rotated -30deg, flame badge bottom-right
+  slanted-book-forge.svg open book rotated -30deg, forge badge bottom-right
+
+Etching = dark-brick incised fill with a cream highlight copy offset
+2-3px below, faking an engraved groove. Light detail paths in the
+forge source become cover-cream, so they read as uninked gaps.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).resolve().parents[1] / "static" / "logos" / "explore"
+
+BRICK = "#8C2B23"
+BRICK_DARK = "#6E1F18"
+CREAM = "#FFF8F2"
+
+# Bounds measured from the source path data.
+FIRE_B = (90, 16, 440, 516)    # x0, y0, x1, y1
+FORGE_B = (15, 20, 497, 492)
+
+
+def load_paths(name):
+    src = (ROOT / name).read_text()
+    paths = []
+    for d, attrs in re.findall(r'<path d="([^"]+)"([^/>]*)/>', src):
+        fill_m = re.search(r'fill="([^"]+)"', attrs)
+        fill = fill_m.group(1) if fill_m else "black"
+        rule = "evenodd" if "evenodd" in attrs else "nonzero"
+        paths.append((d, fill, rule))
+    return paths
+
+
+def is_light(fill):
+    f = fill.lower()
+    if f in ("white", "#ffffff", "#fefefd"):
+        return True
+    if f.startswith("#") and len(f) == 7:
+        r, g, b = (int(f[i:i + 2], 16) for i in (1, 3, 5))
+        return r > 230 and g > 230 and b > 230
+    return False
+
+
+def emit(paths, dark, light, dark_only=False):
+    out = []
+    for d, fill, rule in paths:
+        light_path = is_light(fill)
+        if dark_only and light_path:
+            continue
+        color = light if light_path else dark
+        rule_attr = ' fill-rule="evenodd" clip-rule="evenodd"' if rule == "evenodd" else ""
+        out.append(f'<path d="{d}" fill="{color}"{rule_attr}/>')
+    return "".join(out)
+
+
+def place(bounds, cx, cy, target_w=None, target_h=None):
+    x0, y0, x1, y1 = bounds
+    w, h = x1 - x0, y1 - y0
+    s = target_w / w if target_w else target_h / h
+    tx = cx - (x0 + x1) / 2 * s
+    ty = cy - (y0 + y1) / 2 * s
+    return f"translate({tx:.1f} {ty:.1f}) scale({s:.4f})"
+
+
+def tile(title):
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" '
+        f'aria-labelledby="title"><title id="title">{title}</title>'
+        f'<rect width="512" height="512" rx="112" fill="{BRICK}"/>'
+    )
+
+
+def closed_book():
+    return (
+        f'<path d="M118 118 H366 a28 28 0 0 1 28 28 V386 a28 28 0 0 1 -28 28 H118 Z" '
+        f'fill="{CREAM}" stroke="{BRICK}" stroke-width="10" stroke-linejoin="round"/>'
+        f'<path d="M156 118 V414" stroke="{BRICK}" stroke-width="9" opacity="0.65"/>'
+        f'<path d="M364 188 H384 M364 218 H384 M364 330 H384" stroke="{BRICK}" '
+        f'stroke-width="8" opacity="0.4" stroke-linecap="round"/>'
+    )
+
+
+def open_book_rotated():
+    book = (
+        f'<path d="M96 344 C152 318 208 320 256 348 C304 320 360 318 416 344 L416 436 '
+        f'C360 410 304 412 256 440 C208 412 152 410 96 436 Z" fill="{CREAM}"/>'
+        f'<path d="M256 348 L256 440" stroke="{BRICK}" stroke-width="10" opacity="0.45"/>'
+        f'<g stroke="{BRICK}" stroke-width="10" stroke-linecap="round" opacity="0.45" fill="none">'
+        '<path d="M140 368 C178 355 212 356 236 368"/>'
+        '<path d="M140 396 C178 383 212 384 236 396"/>'
+        '<path d="M276 368 C300 356 334 355 372 368"/>'
+        '<path d="M276 396 C300 384 334 383 372 396"/></g>'
+    )
+    return (
+        '<g transform="translate(252 244) rotate(-30) scale(0.8) translate(-256 -392)">'
+        f"{book}</g>"
+    )
+
+
+def etched(paths, bounds, cx, cy, target_h, title_lines=False):
+    # Embossed print on cream: a dark-brick copy offset 4px down peeks
+    # out along the lower edge of the brick main shape — the incised
+    # groove shadow. Interior light paths stay cover-cream (uninked).
+    tr = place(bounds, cx, cy, target_h=target_h)
+    underlay = f'<g transform="translate(0 4)">{emit(paths, BRICK_DARK, BRICK_DARK, dark_only=True)}</g>'
+    main = emit(paths, BRICK, CREAM)
+    return f'<g transform="{tr}">{underlay}{main}</g>'
+
+
+def badge(paths, bounds, title):
+    cx, cy, r = 384, 384, 82
+    tr = place(bounds, cx, cy, target_w=118 if bounds is FORGE_B else None,
+               target_h=None if bounds is FORGE_B else 112)
+    return (
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{CREAM}" stroke="{BRICK}" stroke-width="9"/>'
+        f'<g transform="{tr}">{emit(paths, BRICK, CREAM)}</g>'
+    )
+
+
+def main():
+    fire = load_paths("fire.svg")
+    forge = load_paths("forge.svg")
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    variants = {
+        "etched-book-flame.svg": (
+            tile("StorySmith study — flame etched on a closed book")
+            + closed_book()
+            + etched(fire, FIRE_B, 262, 272, 212)
+            + "</svg>"
+        ),
+        "etched-book-forge.svg": (
+            tile("StorySmith study — forge etched on a closed book")
+            + closed_book()
+            + etched(forge, FORGE_B, 262, 278, 232)
+            + "</svg>"
+        ),
+        "slanted-book-fire.svg": (
+            tile("StorySmith study — slanted book, flame badge")
+            + open_book_rotated()
+            + badge(fire, FIRE_B, "flame")
+            + "</svg>"
+        ),
+        "slanted-book-forge.svg": (
+            tile("StorySmith study — slanted book, forge badge")
+            + open_book_rotated()
+            + badge(forge, FORGE_B, "forge")
+            + "</svg>"
+        ),
+    }
+    for name, svg in variants.items():
+        (OUT / name).write_text(svg)
+        print("wrote", OUT / name)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

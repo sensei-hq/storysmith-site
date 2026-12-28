@@ -1,0 +1,110 @@
+<script lang="ts">
+	import { base } from '$app/paths';
+	import { SITE, SITE_NAME } from '$lib/site.js';
+
+	const variants = [
+		{
+			file: 'etched-book-flame.svg',
+			title: 'A1 · Etched flame',
+			note: 'Closed book; flame incised into the cover — brick shape with a dark-brick groove shadow offset below. Interior cutouts stay cover-cream.'
+		},
+		{
+			file: 'etched-book-forge.svg',
+			title: 'A2 · Etched forge',
+			note: 'Same cover, full forge artwork etched in. The hearth base carries the weight; light detail paths read as uninked gaps.'
+		},
+		{
+			file: 'slanted-book-fire.svg',
+			title: 'B1 · Slanted book, flame badge',
+			note: 'Open book rotated 30° counter-clockwise; flame set in a cream disc at bottom-right, overlapping the book’s lower corner.'
+		},
+		{
+			file: 'slanted-book-forge.svg',
+			title: 'B2 · Slanted book, forge badge',
+			note: 'Same slant and badge placement, with the full forge artwork inside the disc instead of the bare flame.'
+		}
+	] as const;
+
+	const sizes = [160, 64, 32, 16] as const;
+</script>
+
+<svelte:head>
+	<title>Icon studies — forge &amp; fire · {SITE_NAME}</title>
+	<meta
+		name="description"
+		content="Studies toward replacing the shared anvil with forge/fire imagery: etched-on-cover and slanted-with-badge compositions, generated from the source flame and forge artwork." />
+	<link rel="canonical" href="{SITE}/brand/icons" />
+</svelte:head>
+
+<main class="a-shell py-16">
+	<p class="section-tag">Brand · Icon studies</p>
+	<h1 class="display page-title text-ink text-3xl md:text-4xl mt-3">Forge instead of anvil?</h1>
+
+	<div class="prose mt-8" style="max-width:680px">
+		<p>
+			The current system rests one anvil under every app mark. These studies test swapping that
+			shared element for forge/fire imagery — the same deep-red tile and cream palette throughout.
+			Two compositions: the mark <strong>etched into a closed book’s cover</strong>, and the book
+			<strong>slanted 30° counter-clockwise</strong> with the forge/fire badge at bottom-right.
+			Every variant is generated from the source flame and forge path data; nothing is redrawn by
+			hand, so whichever direction wins can be regenerated cleanly for the whole suite.
+		</p>
+	</div>
+
+	<h2 class="display text-ink mt-14 mb-6 text-2xl" style="font-weight:400">Current mark (reference)</h2>
+	<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-8 inline-block text-center">
+		<img src="{base}/logos/storysmith.svg" alt="Current StorySmith mark: anvil on an open book" width="160" height="160" />
+		<figcaption class="mono text-ink-soft text-xs mt-4" style="letter-spacing:0.08em">ANVIL ON OPEN BOOK</figcaption>
+	</figure>
+
+	<h2 class="display text-ink mt-14 mb-2 text-2xl" style="font-weight:400">The studies</h2>
+	<p class="text-ink-mute text-base" style="line-height:1.65;max-width:680px">
+		Each variant shown at 160px with the small sizes the brand rules demand — if it disappears at
+		32 pixels, it does not ship.
+	</p>
+
+	<div class="grid md:grid-cols-2 gap-6 mt-8">
+		{#each variants as v (v.file)}
+			<article class="border border-paper-edge rounded-lg bg-paper p-6">
+				<div class="flex items-start gap-6">
+					<img src="{base}/logos/explore/{v.file}" alt="{v.title} icon" width="160" height="160" class="shrink-0 rounded" />
+					<div>
+						<h3 class="display text-ink text-xl mt-0 mb-2" style="font-weight:500">{v.title}</h3>
+						<p class="text-ink-mute text-sm m-0" style="line-height:1.6">{v.note}</p>
+						<p class="mono text-ink-soft text-xs mt-3 mb-0">{v.file}</p>
+					</div>
+				</div>
+				<div class="flex items-end gap-5 mt-6 pt-5 border-t border-paper-edge">
+					{#each sizes as s (s)}
+						<figure class="m-0 text-center">
+							<img src="{base}/logos/explore/{v.file}" alt="" width={s} height={s} style="width:{s}px;height:{s}px" />
+							<figcaption class="mono text-ink-soft text-xs mt-2">{s}px</figcaption>
+						</figure>
+					{/each}
+					<figure class="m-0 text-center rounded p-2" style="background:#211A15">
+						<img src="{base}/logos/explore/{v.file}" alt="" width="64" height="64" style="width:64px;height:64px" />
+						<figcaption class="mono text-xs mt-2" style="color:#FAF6EF">dark</figcaption>
+					</figure>
+				</div>
+			</article>
+		{/each}
+	</div>
+
+	<h2 class="display text-ink mt-14 mb-6 text-2xl" style="font-weight:400">Source artwork</h2>
+	<div class="flex flex-wrap gap-6">
+		<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-6 text-center">
+			<img src="{base}/logos/explore/source-fire.svg" alt="Source flame artwork" width="160" height="160" />
+			<figcaption class="mono text-ink-soft text-xs mt-4" style="letter-spacing:0.08em">FIRE.SVG — FLAME</figcaption>
+		</figure>
+		<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-6 text-center">
+			<img src="{base}/logos/explore/source-forge.svg" alt="Source forge artwork" width="160" height="160" />
+			<figcaption class="mono text-ink-soft text-xs mt-4" style="letter-spacing:0.08em">FORGE.SVG — FORGE &amp; HEARTH</figcaption>
+		</figure>
+	</div>
+
+	<p class="text-ink-mute text-base mt-14" style="max-width:680px;line-height:1.65">
+		Back to the <a href="{base}/brand" class="text-ink underline">brand system</a>. Variants are
+		regenerated by <span class="mono text-sm">scripts/build-icon-variants.py</span> from the source
+		artwork — tweak the script, re-run it, and this page updates.
+	</p>
+</main>

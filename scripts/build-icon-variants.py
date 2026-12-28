@@ -119,12 +119,46 @@ def etched(paths, bounds, cx, cy, target_h, title_lines=False):
 
 
 def badge(paths, bounds, title):
-    cx, cy, r = 384, 384, 82
+    cx, cy, r = 376, 380, 82
     tr = place(bounds, cx, cy, target_w=118 if bounds is FORGE_B else None,
                target_h=None if bounds is FORGE_B else 112)
     return (
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{CREAM}" stroke="{BRICK}" stroke-width="9"/>'
         f'<g transform="{tr}">{emit(paths, BRICK, CREAM)}</g>'
+    )
+
+
+SUITE_APPS = [
+    "apple",
+    "book-import",
+    "booksmith",
+    "image-import",
+    "magpie",
+    "promo",
+    "story",
+    "telly",
+    "web",
+]
+
+
+def suite_variant(app, fire_paths):
+    """Existing app mark minus anvil/tile, object slanted -30deg,
+    flame badge bottom-right — the chosen badged-fire direction
+    applied across the suite. Live logos are untouched; candidates
+    land in explore/suite/ for review."""
+    src = (ROOT / "storysmith-site" / "static" / "logos" / f"{app}.svg").read_text()
+    body = re.search(r"<rect width=\"512\".*?/>\s*(.*)</svg>", src, re.S).group(1)
+    body = re.sub(r"<title.*?</title>", "", body, flags=re.S)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r'<path d="M116 [^"]*"[^>]*/>', "", body)          # anvil
+    body = re.sub(r'<rect x="356"[^>]*/>', "", body)                  # hardy hole
+    body = body.strip()
+    badge_svg = badge(fire_paths, FIRE_B, "flame")
+    return (
+        tile(f"{app} study — object slanted, flame badge")
+        + f'<g transform="rotate(-30 256 235)">{body}</g>'
+        + badge_svg
+        + "</svg>"
     )
 
 
@@ -162,6 +196,13 @@ def main():
     for name, svg in variants.items():
         (OUT / name).write_text(svg)
         print("wrote", OUT / name)
+    suite_dir = OUT / "suite"
+    suite_dir.mkdir(parents=True, exist_ok=True)
+    (suite_dir / "storysmith.svg").write_text(variants["slanted-book-fire.svg"])
+    print("wrote", suite_dir / "storysmith.svg")
+    for app in SUITE_APPS:
+        (suite_dir / f"{app}.svg").write_text(suite_variant(app, fire))
+        print("wrote", suite_dir / f"{app}.svg")
     return 0
 
 

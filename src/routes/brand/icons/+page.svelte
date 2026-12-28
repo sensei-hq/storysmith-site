@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import { APPS } from '$lib/apps.js';
 	import { SITE, SITE_NAME } from '$lib/site.js';
 
 	const variants = [
@@ -15,6 +16,7 @@
 		},
 		{
 			file: 'slanted-book-fire.svg',
+			chosen: true,
 			title: 'B1 · Slanted book, flame badge',
 			note: 'Open book rotated 30° counter-clockwise; flame set in a cream disc at bottom-right, overlapping the book’s lower corner.'
 		},
@@ -78,7 +80,12 @@
 				<div class="flex items-start gap-6">
 					<img src="{base}/logos/explore/{v.file}" alt="{v.title} icon" width="160" height="160" class="shrink-0 rounded" />
 					<div>
-						<h3 class="display text-ink text-xl mt-0 mb-2" style="font-weight:500">{v.title}</h3>
+						<h3 class="display text-ink text-xl mt-0 mb-2" style="font-weight:500">
+							{v.title}
+							{#if 'chosen' in v && v.chosen}
+								<span class="mono text-xs uppercase align-middle ml-2 px-2 py-1 rounded-full text-white" style="background:#8C2B23;letter-spacing:0.08em">Chosen direction</span>
+							{/if}
+						</h3>
 						<p class="text-ink-mute text-sm m-0" style="line-height:1.6">{v.note}</p>
 						<p class="mono text-ink-soft text-xs mt-3 mb-0">{v.file}</p>
 					</div>
@@ -96,6 +103,32 @@
 					</figure>
 				</div>
 			</article>
+		{/each}
+	</div>
+
+	<h2 class="display text-ink mt-14 mb-2 text-2xl" style="font-weight:400">Suite rollout — badged fire</h2>
+	<p class="text-ink-mute text-base" style="line-height:1.65;max-width:680px">
+		The chosen direction applied across the suite: each app’s object slanted 30° counter-clockwise
+		with the flame badge at bottom-right, anvil removed. Candidates only — the live marks are
+		untouched until this direction is approved. (Magpie’s feather loses its diagonal under the
+		uniform −30° rule and may need a per-app exception.)
+	</p>
+	<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-8">
+		<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-5 text-center">
+			<img src="{base}/logos/explore/suite/storysmith.svg" alt="StorySmith suite candidate" width="112" height="112" class="mx-auto" />
+			<figcaption class="mt-3">
+				<span class="display text-ink block" style="font-weight:500">StorySmith</span>
+				<span class="mono text-ink-soft text-xs uppercase" style="letter-spacing:0.1em">studio mark</span>
+			</figcaption>
+		</figure>
+		{#each APPS as app (app.id)}
+			<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-5 text-center">
+				<img src="{base}/logos/explore/suite/{app.logo}" alt="{app.name} suite candidate" width="112" height="112" class="mx-auto" />
+				<figcaption class="mt-3">
+					<span class="display text-ink block" style="font-weight:500">{app.name}</span>
+					<span class="mono text-ink-soft text-xs uppercase" style="letter-spacing:0.1em">candidate</span>
+				</figcaption>
+			</figure>
 		{/each}
 	</div>
 

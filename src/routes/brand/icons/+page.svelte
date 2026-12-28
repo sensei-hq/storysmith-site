@@ -51,6 +51,15 @@
 		</p>
 	</div>
 
+	<nav class="flex flex-wrap gap-2 mt-10" aria-label="Jump to an icon study">
+		{#each variants as v (v.file)}
+			<a
+				href="#{v.file}"
+				class="mono text-xs border border-paper-edge rounded-full bg-paper px-3 py-1.5 text-ink no-underline"
+				style="letter-spacing:0.06em">{v.title}</a>
+		{/each}
+	</nav>
+
 	<h2 class="display text-ink mt-14 mb-6 text-2xl" style="font-weight:400">Current mark (reference)</h2>
 	<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-8 inline-block text-center">
 		<img src="{base}/logos/storysmith.svg" alt="Current StorySmith mark: anvil on an open book" width="160" height="160" />
@@ -65,7 +74,7 @@
 
 	<div class="grid md:grid-cols-2 gap-6 mt-8">
 		{#each variants as v (v.file)}
-			<article class="border border-paper-edge rounded-lg bg-paper p-6">
+			<article id={v.file} class="border border-paper-edge rounded-lg bg-paper p-6 scroll-mt-24">
 				<div class="flex items-start gap-6">
 					<img src="{base}/logos/explore/{v.file}" alt="{v.title} icon" width="160" height="160" class="shrink-0 rounded" />
 					<div>

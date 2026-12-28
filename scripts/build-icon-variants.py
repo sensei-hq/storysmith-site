@@ -137,13 +137,13 @@ def main():
         "etched-book-flame.svg": (
             tile("StorySmith study — flame etched on a closed book")
             + closed_book()
-            + etched(fire, FIRE_B, 262, 272, 212)
+            + etched(fire, FIRE_B, 262, 270, 106)
             + "</svg>"
         ),
         "etched-book-forge.svg": (
             tile("StorySmith study — forge etched on a closed book")
             + closed_book()
-            + etched(forge, FORGE_B, 262, 278, 232)
+            + etched(forge, FORGE_B, 262, 274, 116)
             + "</svg>"
         ),
         "slanted-book-fire.svg": (

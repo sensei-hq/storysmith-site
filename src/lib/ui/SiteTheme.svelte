@@ -9,6 +9,9 @@
 
 	vibe.allowedStyles = ['zen-sumi', ...vibe.allowedStyles];
 	vibe.style = 'zen-sumi';
+	// Suite-fixed skin (components.md §6): end users choose only mood.
+	vibe.allowedSkins = ['storysmith'];
+	vibe.skin = 'storysmith';
 </script>
 
 <svelte:body use:themable={{ theme: vibe, storageKey: STORAGE_KEY }} />

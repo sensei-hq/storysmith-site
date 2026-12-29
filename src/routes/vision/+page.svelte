@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { SITE, SITE_NAME } from '$lib/site.js';
+	import { ORG_NAME, SUITE_NAME } from '$lib/brand.js';
 </script>
 
 <svelte:head>
 	<title>Vision — {SITE_NAME}</title>
 	<meta
 		name="description"
-		content="StorySmith is the creative suite from Sensei HQ: a collective of apps that help stories stay themselves, from first draft to book, screen and shelf." />
+		content="{SUITE_NAME} is the creative suite from {ORG_NAME}: a collective of apps that help stories stay themselves, from first draft to book, screen and shelf." />
 	<link rel="canonical" href="{SITE}/vision" />
 </svelte:head>
 
@@ -18,7 +19,7 @@
 	<div class="prose mt-8" style="max-width:680px">
 		<h2>The collective</h2>
 		<p>
-			StorySmith is a family of creative apps from Sensei HQ, built around one conviction: when you
+			{SUITE_NAME} is a family of creative apps from {ORG_NAME}, built around one conviction: when you
 			make something with AI in the loop, the characters, the brand and the world must not drift
 			between scenes. The suite is a collective in the literal sense — separate products, one shared
 			heart. What you declare once in canon is honoured everywhere: in the storyboard, in the
@@ -29,7 +30,7 @@
 			Generative tools are brilliant at single images and hopeless at continuity. Ask for the same
 			character twice and you get cousins. Stretch a logo here, recolour a backdrop there, and a
 			sixty-second promo quietly stops being your brand. Drift is not a mood — it is a hundred
-			small unchecked decisions. StorySmith exists to check them, before they reach the cut.
+			small unchecked decisions. {SUITE_NAME} exists to check them, before they reach the cut.
 		</p>
 		<h2>Consistency is a contract</h2>
 		<p>
@@ -62,14 +63,14 @@
 		</p>
 		<h2>One work, every exit</h2>
 		<p>
-			A story finished in StorySmith can become a finished film for your editor, a verified promo
+			A story finished in {SUITE_NAME} can become a finished film for your editor, a verified promo
 			in six languages, an EPUB on Apple Books and Amazon, a reading-site keepsake, a piece in your
 			Magpie library, or a show on Telly. Same scenes, same canon, every format. Publish is not an
 			export button at the end; it is a property of the work from the first draft.
 		</p>
 		<h2>Open tools, protected craft</h2>
 		<p>
-			The tools around the suite are open — Booksmith, the little book engine, is MIT-licensed and
+			The tools around the suite are open — Booksmith, the little book engine, is
 			free for anyone to use on any folder of Markdown. The suite itself, where the craft of
 			consistency lives, is licensed more carefully. That balance is deliberate: open where it helps
 			builders, protective where it protects creators.

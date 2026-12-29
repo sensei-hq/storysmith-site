@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { APPS } from '$lib/apps.js';
 	import { SITE, SITE_NAME } from '$lib/site.js';
+	import { LOGO_LOCKUP, LOGO_MARK, SUITE_NAME } from '$lib/brand.js';
 
 	const objects: Record<string, string> = {
 		story: 'a written page',
@@ -29,7 +30,7 @@
 	<title>Brand — {SITE_NAME}</title>
 	<meta
 		name="description"
-		content="The StorySmith anvil system: one anvil, one floating object per app, on a deep-red tile. Palette, clear space and the rules — including never stretching the logo." />
+		content="The {SUITE_NAME} anvil system: one anvil, one floating object per app, on a deep-red tile. Palette, clear space and the rules — including never stretching the logo." />
 	<link rel="canonical" href="{SITE}/brand" />
 </svelte:head>
 
@@ -49,11 +50,11 @@
 	<h2 class="display text-ink mt-12 mb-2 text-2xl" style="font-weight:400">The studio mark</h2>
 	<div class="flex flex-wrap items-end gap-8 mt-6">
 		<figure class="m-0 text-center">
-			<img src="{base}/logos/storysmith.svg" alt="StorySmith studio mark: an anvil on an open book" width="160" height="160" />
+			<img src="{base}/{LOGO_MARK}" alt="{SUITE_NAME} studio mark: an anvil on an open book" width="160" height="160" />
 			<figcaption class="mono text-ink-soft text-xs mt-3" style="letter-spacing:0.08em">STUDIO · ANVIL ON BOOK</figcaption>
 		</figure>
 		<figure class="m-0 text-center">
-			<img src="{base}/logos/storysmith-lockup.svg" alt="StorySmith lockup" style="width:min(420px,80vw);height:auto" />
+			<img src="{base}/{LOGO_LOCKUP}" alt="{SUITE_NAME} lockup" style="width:min(420px,80vw);height:auto" />
 			<figcaption class="mono text-ink-soft text-xs mt-3" style="letter-spacing:0.08em">LOCKUP</figcaption>
 		</figure>
 	</div>

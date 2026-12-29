@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { SITE, SITE_NAME } from '$lib/site.js';
+	import { SUITE_NAME } from '$lib/brand.js';
 
 	const phases = [
 		{
@@ -7,7 +8,7 @@
 			items: [
 				'Booksmith is live on npm — the open book engine the suite publishes with.',
 				'Telly publishes its channel catalog daily; the tvOS app is in beta.',
-				'StorySmith Web runs in invite-only private beta: write, canon, board, review, assemble.',
+				`${SUITE_NAME} Web runs in invite-only private beta: write, canon, board, review, assemble.`,
 				'This site: the suite’s shared home, flipping from coming soon to live as products ship.'
 			]
 		},
@@ -24,7 +25,7 @@
 			items: [
 				'Story vertical: the full writer’s studio at production quality, on web and Apple platforms.',
 				'Book Import and Image Import: novels and panel art in, canon and boards out.',
-				'Magpie and Telly ingestion: StorySmith works shelved in your library and published to television.'
+				`Magpie and Telly ingestion: ${SUITE_NAME} works shelved in your library and published to television.`
 			]
 		}
 	] as const;
@@ -34,7 +35,7 @@
 	<title>Roadmap — {SITE_NAME}</title>
 	<meta
 		name="description"
-		content="Where the StorySmith suite is headed: web beta and book publishing now, the Promo wedge next, then the story vertical, ingestion products and library/TV publishing." />
+		content="Where the {SUITE_NAME} suite is headed: web beta and book publishing now, the Promo wedge next, then the story vertical, ingestion products and library/TV publishing." />
 	<link rel="canonical" href="{SITE}/roadmap" />
 </svelte:head>
 

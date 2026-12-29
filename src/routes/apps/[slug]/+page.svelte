@@ -4,6 +4,7 @@
 	import { STATUS_LABEL } from '$lib/apps.js';
 	import { downloadFor } from '$lib/downloads.js';
 	import { SITE, SITE_NAME } from '$lib/site.js';
+	import { SUITE_NAME } from '$lib/brand.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -63,7 +64,7 @@
 		<h2 class="display text-ink text-xl" style="font-weight:400">Downloads</h2>
 		{#if download}
 			<p class="text-ink-mute text-sm mt-2">
-				{app.name} {download.version} ({download.channel}) from the StorySmith release pipeline.
+				{app.name} {download.version} ({download.channel}) from the {SUITE_NAME} release pipeline.
 			</p>
 			<div class="flex flex-wrap gap-3 mt-4">
 				{#each download.artifacts as artifact (artifact.name)}

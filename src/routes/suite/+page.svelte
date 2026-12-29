@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { APPS, STATUS_LABEL } from '$lib/apps.js';
 	import { SITE, SITE_NAME } from '$lib/site.js';
+	import { SUITE_NAME } from '$lib/brand.js';
 
 	const steps = [
 		['Write', 'Script or brief in Markdown; canon extracted and confirmed by you.'],
@@ -24,7 +25,7 @@
 	<title>The suite — {SITE_NAME}</title>
 	<meta
 		name="description"
-		content="How the StorySmith products compose: one shared core (canon, storyboard, generation, verification, assembly, publishing) behind every app, with books, films, library and TV as exits." />
+		content="How the {SUITE_NAME} products compose: one shared core (canon, storyboard, generation, verification, assembly, publishing) behind every app, with books, films, library and TV as exits." />
 	<link rel="canonical" href="{SITE}/suite" />
 </svelte:head>
 
@@ -34,7 +35,7 @@
 
 	<div class="prose mt-8" style="max-width:680px">
 		<p>
-			A StorySmith product is an ingestion adapter, a rule pack and its entry surfaces — never a
+			A {SUITE_NAME} product is an ingestion adapter, a rule pack and its entry surfaces — never a
 			fork of the shared core. Canon, storyboard, generation, verification, assembly and
 			publishing exist once, in the platform. Screens live in the apps, parameterised by product
 			config, so a fix in the review queue lands in every product at once.

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The shared Sensei HQ skin, wired once for every page: zen-sumi is the
+	// The shared suite skin, wired once for every page: zen-sumi is the
 	// brand style, but the vibe store only allows rokkit/minimal/material by
 	// default — register it, then make it the default. themable's load() still
 	// honours a returning visitor's stored choice.

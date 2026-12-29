@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { APPS } from '$lib/apps.js';
 	import { SITE, SITE_NAME } from '$lib/site.js';
+	import { LOGO_MARK, SUITE_CANDIDATE_LOGO, SUITE_NAME } from '$lib/brand.js';
 
 	const variants = [
 		{
@@ -64,7 +65,7 @@
 
 	<h2 class="display text-ink mt-14 mb-6 text-2xl" style="font-weight:400">Current mark (reference)</h2>
 	<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-8 inline-block text-center">
-		<img src="{base}/logos/storysmith.svg" alt="Current StorySmith mark: anvil on an open book" width="160" height="160" />
+		<img src="{base}/{LOGO_MARK}" alt="Current {SUITE_NAME} mark: anvil on an open book" width="160" height="160" />
 		<figcaption class="mono text-ink-soft text-xs mt-4" style="letter-spacing:0.08em">ANVIL ON OPEN BOOK</figcaption>
 	</figure>
 
@@ -114,9 +115,9 @@
 	</p>
 	<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-8">
 		<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-5 text-center">
-			<img src="{base}/logos/explore/suite/storysmith.svg" alt="StorySmith suite candidate" width="112" height="112" class="mx-auto" />
+			<img src="{base}/{SUITE_CANDIDATE_LOGO}" alt="{SUITE_NAME} suite candidate" width="112" height="112" class="mx-auto" />
 			<figcaption class="mt-3">
-				<span class="display text-ink block" style="font-weight:500">StorySmith</span>
+				<span class="display text-ink block" style="font-weight:500">{SUITE_NAME}</span>
 				<span class="mono text-ink-soft text-xs uppercase" style="letter-spacing:0.1em">studio mark</span>
 			</figcaption>
 		</figure>

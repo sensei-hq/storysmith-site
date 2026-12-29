@@ -1,6 +1,7 @@
 // The suite registry — the single place app pages and cards come from.
 // Flipping an app from coming-soon to live is a status + url change here;
 // the card, detail page and status pill all follow.
+import { BETA_URL, GITHUB_ORG_URL, SUITE_NAME } from './brand.js';
 
 export type AppStatus = 'live' | 'beta' | 'in-development' | 'coming-soon';
 
@@ -36,7 +37,7 @@ export const APPS: SuiteApp[] = [
 			'Import an existing story or script and Story structures it for you — characters, scenes and canon, with gaps and inconsistencies flagged for you to resolve. Write guided or freeform, then publish an EPUB and a teaser site.',
 		logo: 'story.svg',
 		status: 'beta',
-		url: 'https://beta.sensei-hq.com',
+		url: BETA_URL,
 		urlLabel: 'Try Story in the beta',
 		detail: [
 			'Story is where the suite starts. Bring a manuscript, script or book you have the rights to — PDF, EPUB or plain text — and Story breaks it into characters, scenes and settings, then assesses the gaps: who is missing, where the timeline wobbles, what is never described. You resolve those findings; Story never rewrites you silently.',
@@ -89,23 +90,23 @@ export const APPS: SuiteApp[] = [
 	},
 	{
 		id: 'web',
-		name: 'StorySmith Web',
+		name: `${SUITE_NAME} Web`,
 		category: 'Browser studio',
 		tagline: 'The studio in your browser. No install.',
 		blurb:
 			'The same surfaces and API as the native app: write, board, canon, review, assemble and publish — usable from anywhere, ideal for first trials and shared review.',
 		logo: 'web.svg',
 		status: 'beta',
-		url: 'https://beta.sensei-hq.com',
+		url: BETA_URL,
 		urlLabel: 'Invite-only beta',
 		detail: [
-			'StorySmith Web is running in private beta today with the full trust loop: gallery, Write room, Canon Studio, simulated generation and verification review, assembly preview and feedback. Generation is simulated in this phase; the writing, canon, boarding and review loop is the real thing.',
+			`${SUITE_NAME} Web is running in private beta today with the full trust loop: gallery, Write room, Canon Studio, simulated generation and verification review, assembly preview and feedback. Generation is simulated in this phase; the writing, canon, boarding and review loop is the real thing.`,
 			'The web app is also where books are published first: write the story, render a store-ready EPUB and reading preview, and take it to Apple Books, Amazon KDP or your own shelf.'
 		]
 	},
 	{
 		id: 'apple',
-		name: 'StorySmith for Mac & iOS',
+		name: `${SUITE_NAME} for Mac & iOS`,
 		category: 'Native apps',
 		tagline: 'The native power surface, local-first.',
 		blurb:
@@ -120,15 +121,15 @@ export const APPS: SuiteApp[] = [
 	{
 		id: 'booksmith',
 		name: 'Booksmith',
-		category: 'Open tool · MIT',
+		category: 'Open tool',
 		tagline: 'Markdown folder in, beautiful book out.',
 		blurb:
 			'The little engine behind publishing: turns any folder of Markdown into an EPUB and a reading site, with review packets, live preview and EPUB import. Free and open source.',
 		logo: 'booksmith.svg',
 		status: 'live',
 		detail: [
-			'Booksmith is live and published on npm under the MIT licence. Point it at a folder of Markdown and it builds an EPUB and a reading website; serve previews it live as you write; import turns an EPUB back into clean Markdown.',
-			'Inside StorySmith, the same engine renders the Publish exit — the book your story becomes. Outside StorySmith it happily builds documentation, novels and reports for anyone.'
+			'Booksmith is live and published on npm. Point it at a folder of Markdown and it builds an EPUB and a reading website; serve previews it live as you write; import turns an EPUB back into clean Markdown.',
+			`Inside ${SUITE_NAME}, the same engine renders the Publish exit — the book your story becomes. Outside ${SUITE_NAME} it happily builds documentation, novels and reports for anyone.`
 		]
 	},
 	{
@@ -137,12 +138,12 @@ export const APPS: SuiteApp[] = [
 		category: 'Library',
 		tagline: 'Your books, comics, shows and films — one calm shelf.',
 		blurb:
-			'A local-first media library for ebooks, audiobooks, comics, shows, movies and pictures. Scan your folders; Magpie organises, enriches and lends you a reader. StorySmith works land here as library pieces.',
+			`A local-first media library for ebooks, audiobooks, comics, shows, movies and pictures. Scan your folders; Magpie organises, enriches and lends you a reader. ${SUITE_NAME} works land here as library pieces.`,
 		logo: 'magpie.svg',
 		status: 'in-development',
 		detail: [
 			'Magpie is the shelf the suite publishes to. Point it at your folders and it scans, identifies and organises books, comics and shows into a browsable library with a built-in reader and progress tracking. Your files stay yours; enrichment only adds frosting.',
-			'Books come first. StorySmith stories, shorts and shows will ingest into Magpie as ordinary library items, metadata and all.'
+			`Books come first. ${SUITE_NAME} stories, shorts and shows will ingest into Magpie as ordinary library items, metadata and all.`
 		]
 	},
 	{
@@ -151,14 +152,14 @@ export const APPS: SuiteApp[] = [
 		category: 'TV',
 		tagline: 'Free, legal TV for Apple TV.',
 		blurb:
-			'A zero-cost curator builds clean channel playlists from public sources and publishes them daily. StorySmith shorts, anime and shows will take their place in the catalog alongside broadcast.',
+			`A zero-cost curator builds clean channel playlists from public sources and publishes them daily. ${SUITE_NAME} shorts, anime and shows will take their place in the catalog alongside broadcast.`,
 		logo: 'telly.svg',
 		status: 'beta',
-		url: 'https://github.com/sensei-hq/telly',
+		url: `${GITHUB_ORG_URL}/telly`,
 		urlLabel: 'Telly on GitHub',
 		detail: [
 			'Telly is a free, legal TV app for Apple TV. Behind it, a curator merges public playlists, probes every stream, quarantines the dead ones and publishes one clean playlist plus a machine-readable catalog — refreshed daily at zero hosting cost.',
-			'The StorySmith-shaped future: shorts, anime and shows generated in the studio publish into the same catalog, so a story can end its journey on the television in the living room too.'
+			`The ${SUITE_NAME}-shaped future: shorts, anime and shows generated in the studio publish into the same catalog, so a story can end its journey on the television in the living room too.`
 		]
 	}
 ];

@@ -4,29 +4,30 @@
 	import AppCard from '$lib/components/AppCard.svelte';
 	import { APPS } from '$lib/apps.js';
 	import { SITE, SITE_NAME } from '$lib/site.js';
+	import { LOGO_LOCKUP, SUITE_NAME } from '$lib/brand.js';
 </script>
 
 <svelte:head>
 	<title>{SITE_NAME} — stories that stay themselves</title>
 	<meta
 		name="description"
-		content="StorySmith is a creative suite for stories, promos and books: write, board, generate and verify every scene against canon — then publish as a film, a book or a library piece." />
+		content="{SUITE_NAME} is a creative suite for stories, promos and books: write, board, generate and verify every scene against canon — then publish as a film, a book or a library piece." />
 	<link rel="canonical" href="{SITE}/" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="{SITE}/" />
 	<meta property="og:title" content={SITE_NAME} />
-	<meta property="og:description" content="Stories that stay themselves — written, checked and published with the StorySmith suite." />
-	<meta property="og:image" content="{SITE}/logos/storysmith-lockup.svg" />
+	<meta property="og:description" content="Stories that stay themselves — written, checked and published with the {SUITE_NAME} suite." />
+	<meta property="og:image" content="{SITE}/{LOGO_LOCKUP}" />
 </svelte:head>
 
 <header class="wrap mx-auto px-7 pt-10 pb-14 text-center">
 	<img
-		src="{base}/logos/storysmith-lockup.svg"
-		alt="StorySmith"
+		src="{base}/{LOGO_LOCKUP}"
+		alt={SUITE_NAME}
 		class="mx-auto"
 		style="width:min(520px,86vw);height:auto" />
 	<p class="mono text-storysmith text-xs mt-8 mb-4" style="letter-spacing:0.22em;text-transform:uppercase">
-		The StorySmith collective
+		The {SUITE_NAME} collective
 	</p>
 	<h1 class="display text-ink m-0 text-3xl md:text-5xl" style="font-weight:300;line-height:1.12;letter-spacing:-0.025em">
 		Your characters stay your characters.

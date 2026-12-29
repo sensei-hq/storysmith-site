@@ -1,4 +1,4 @@
-// StorySmith site: fully prerendered static pages (same shape as
+// Suite site: fully prerendered static pages (same shape as
 // sensei-hq.org). adapter-static because the site is published to
 // GitHub Pages from the build/ output; swapping to adapter-cloudflare
 // later is a config-only change.

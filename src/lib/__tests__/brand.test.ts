@@ -8,7 +8,7 @@ import { bundleIdFor, SITE_NAME, STORE_IDS, SUITE_NAME } from '../brand.js';
 // in routes or lib sources fails here, so swapping the constants
 // (and logo assets) rebuilds the whole site with no copy edits.
 const SRC = join(import.meta.dir, '..', '..');
-const BRAND_WORDS = /\bStorySmith\b|\bSensei HQ\b/;
+const BRAND_WORDS = /\b(StorySmith|Dilara|Kazoku|Ireko|Yuzuki)\b|\bSensei HQ\b/;
 
 function sourceFiles(dir: string): string[] {
 	const out: string[] = [];

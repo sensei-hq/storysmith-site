@@ -50,7 +50,7 @@
 	<h2 class="display text-ink mt-12 mb-2 text-2xl" style="font-weight:400">The studio mark</h2>
 	<div class="flex flex-wrap items-end gap-8 mt-6">
 		<figure class="m-0 text-center">
-			<img src="{base}/{LOGO_MARK}" alt="{SUITE_NAME} studio mark: an anvil on an open book" width="160" height="160" />
+			<img src="{base}/{LOGO_MARK}" alt="{SUITE_NAME} mark" width="160" height="160" />
 			<figcaption class="mono text-ink-soft text-xs mt-3" style="letter-spacing:0.08em">STUDIO · ANVIL ON BOOK</figcaption>
 		</figure>
 		<figure class="m-0 text-center">

@@ -65,7 +65,7 @@
 
 	<h2 class="display text-ink mt-14 mb-6 text-2xl" style="font-weight:400">Current mark (reference)</h2>
 	<figure class="m-0 border border-paper-edge rounded-lg bg-paper p-8 inline-block text-center">
-		<img src="{base}/{LOGO_MARK}" alt="Current {SUITE_NAME} mark: anvil on an open book" width="160" height="160" />
+		<img src="{base}/{LOGO_MARK}" alt="Current {SUITE_NAME} mark" width="160" height="160" />
 		<figcaption class="mono text-ink-soft text-xs mt-4" style="letter-spacing:0.08em">ANVIL ON OPEN BOOK</figcaption>
 	</figure>
 

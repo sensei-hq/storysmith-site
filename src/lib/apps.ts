@@ -11,7 +11,7 @@ export interface SuiteApp {
 	category: string;
 	tagline: string;
 	blurb: string;
-	/** Logo file under static/logos/ (the anvil + floating-object mark). */
+	/** Logo file under static/logos/ (final-name artwork; anvils retired 2026-12-30). */
 	logo: string;
 	status: AppStatus;
 	/** Public URL when live or beta; absent while unannounced. */
@@ -125,7 +125,7 @@ export const APPS: SuiteApp[] = [
 		tagline: 'Markdown folder in, beautiful book out.',
 		blurb:
 			'The little engine behind publishing: turns any folder of Markdown into an EPUB and a reading site, with review packets, live preview and EPUB import. Free and open source.',
-		logo: 'booksmith.svg',
+		logo: 'booksmith.png',
 		status: 'live',
 		detail: [
 			'Booksmith is live and published on npm. Point it at a folder of Markdown and it builds an EPUB and a reading website; serve previews it live as you write; import turns an EPUB back into clean Markdown.',
@@ -139,7 +139,7 @@ export const APPS: SuiteApp[] = [
 		tagline: 'Your books, comics, shows and films — one calm shelf.',
 		blurb:
 			`A local-first media library for ebooks, audiobooks, comics, shows, movies and pictures. Scan your folders; Magpie organises, enriches and lends you a reader. ${SUITE_NAME} works land here as library pieces.`,
-		logo: 'magpie.svg',
+		logo: 'ireko.webp',
 		status: 'in-development',
 		detail: [
 			'Magpie is the shelf the suite publishes to. Point it at your folders and it scans, identifies and organises books, comics and shows into a browsable library with a built-in reader and progress tracking. Your files stay yours; enrichment only adds frosting.',

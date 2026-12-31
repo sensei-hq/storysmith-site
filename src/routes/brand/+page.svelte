@@ -37,6 +37,11 @@
 <main class="a-shell py-16">
 	<p class="section-tag">Brand</p>
 	<h1 class="display page-title text-ink text-3xl md:text-4xl mt-3">One anvil, many tools.</h1>
+	<p class="mt-4 rounded-md border border-red-900/40 bg-red-900/10 px-4 py-3 text-sm text-ink">
+		<strong>Retired 2026-12-30:</strong> the anvil marks below are replaced by the final-name artwork
+		(Kazoku, Dilara, Ireko, Yuzuki and the storyteller card in storysmith-docs/logos). This page is kept
+		as the record of the retired system; palette rules still apply.
+	</p>
 
 	<div class="prose mt-8" style="max-width:680px">
 		<p>

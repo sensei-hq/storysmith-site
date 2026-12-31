@@ -42,6 +42,10 @@
 <main class="a-shell py-16">
 	<p class="section-tag">Brand · Icon studies</p>
 	<h1 class="display page-title text-ink text-3xl md:text-4xl mt-3">Forge instead of anvil?</h1>
+	<p class="mt-4 rounded-md border border-red-900/40 bg-red-900/10 px-4 py-3 text-sm text-ink">
+		<strong>Superseded 2026-12-30:</strong> the anvil system was retired in favour of the final-name
+		artwork (storysmith-docs/logos). These forge studies are kept as design history.
+	</p>
 
 	<div class="prose mt-8" style="max-width:680px">
 		<p>
